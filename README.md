@@ -4,7 +4,7 @@
 
 [Paper](Harris_Representation.pdf) · [LaTeX source](Harris_Representation.tex) · [Finite checks](check_harris.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## The 1984 question
 
