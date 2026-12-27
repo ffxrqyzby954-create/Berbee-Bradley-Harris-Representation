@@ -1,0 +1,286 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\HS}{\mathrm{HS}}
+\hypersetup{pdftitle={A one-dependent process with no Harris Markov representation},pdfauthor={Zhouding Liu}}
+\title[One-dependence and Markov representation]{A one-dependent process with no Harris Markov representation}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10. Secondary 60J05, 60J10, 05C15}
+\keywords{One-dependence, Harris recurrence, Markov representation,
+finitely dependent coloring, singular transition laws}
+\begin{document}
+\begin{abstract}
+We construct a strictly stationary one-dependent real process which
+cannot be an instantaneous function of a stationary Harris recurrent
+Markov chain. This answers a question of Berbee and Bradley from 1984.
+In every stationary Markov representation the joint law of two hidden
+states at distinct times is singular with respect to the product of
+their marginals. The construction divides a stationary one-dependent
+four-coloring into random summands. For each block length, two
+consecutive blocks of that length reveal different colors, although
+deleting just one site separates independent half-lines.
+\end{abstract}
+\maketitle
+
+\section{The representation question}
+A process $X=(X_i)_{i\in\Z}$ is one-dependent if
+$\sigma(X_i:i\le t)$ and $\sigma(X_i:i\ge t+2)$ are independent
+for every $t\in\Z$. We say that a stationary Markov chain $Y$
+represents $X$ if $(f(Y_i))_{i\in\Z}$ has the law of $X$ for some
+measurable $f$. Throughout, state spaces are standard Borel spaces.
+
+Berbee and Bradley \cite[Remark~4.3, p.~41]{BB} asked whether a
+stationary $\psi$-mixing process could fail to have a representation
+by a stationary Harris recurrent Markov chain. They explicitly asked
+the same question under one-dependence. Their examples and the
+subsequent construction of Bradley \cite{B93} concern the upper
+coefficient $\psi^*$. The question appears again in Bradley
+\cite[Question~6, p.~122]{B05}.
+
+\begin{theorem}\label{th:main}
+There is a strictly stationary one-dependent process $X$ taking values
+in $[0,1]$ with the following property. If a stationary Markov chain
+$Y$ with marginal law $\pi$ represents $X$, then
+\begin{equation}\label{eq:sing}
+              \Law(Y_0,Y_n)\perp\pi\otimes\pi\qquad(n\ge1).
+\end{equation}
+In particular no stationary Harris recurrent Markov chain represents
+$X$, even if the observation may use a fixed finite window of the chain.
+\end{theorem}
+
+For one-dependence, all past and future events at lag two or more
+are independent. The usual $\psi$ coefficient, the supremum of
+$|\PP(A\cap B)/(\PP(A)\PP(B))-1|$ over such events of positive
+probability, therefore vanishes from lag two onward.
+
+The distinction between one block length and all block lengths is
+essential to the construction. A single proper coloring only forbids
+an immediate repetition. Even a finite Markov chain can meet that
+requirement. We arrange for a proper coloring to be readable from
+blocks of \emph{every} length, using a different rule at each length.
+
+\section{Coloring adjacent blocks}
+For integers $u\le v$ put $X_{u:v}=(X_u,\ldots,X_v)$.
+We seek measurable functions $g_m$ with four possible values such that
+\begin{equation}\label{eq:blocks}
+       g_m(X_{t+1:t+m})\ne g_m(X_{t+m+1:t+2m})
+             \qquad(t\in\Z,\ m\ge1)
+\end{equation}
+almost surely. We construct the process with this property first.
+
+By Holroyd and Liggett \cite[Theorem~1]{HL} there exists a strictly
+stationary one-dependent proper four-coloring of $\Z$. Identify its
+colors with $G=\Z/4\Z$. Fix $m\ge1$ and a residue $r\in\{0,\ldots,m-1\}$.
+For the intervals
+\[
+ [r+jm,r+jm+m-1]\qquad(j\in\Z)
+\]
+take one copy $(C_j)_{j\in\Z}$ of that coloring. Conditional on
+the colors, choose independently for each $j$ a uniform vector
+$(S_{j,0},\ldots,S_{j,m-1})\in G^m$ subject to
+\[
+                      \sum_{h=0}^{m-1} S_{j,h}=C_j.
+\]
+Place its $h$th summand at $r+jm+h$. Repeat independently for
+all pairs $(m,r)$.
+
+At each site $i$ record the summand in coordinate $(m,h)$ where $h$
+is the offset of the site in its interval. Thus the summand recorded
+at $(m,h)$ comes from the unique residue $r\equiv i-h\pmod m$.
+Every coordinate with $m\ge1$ and $0\le h<m$ receives one value.
+This use of the offset keeps the observation rule stationary.
+A unit translation permutes the independent residue classes for
+each $m$, shifting the block index by one on wrapping around.
+The coloring and its conditional summands are stationary in that
+index. It follows that the entire sequence is strictly stationary.
+The countable product of copies of $G$ embeds measurably in $[0,1]$
+with measurable inverse on its image, for example by using the
+digits $0,1,2,3$ in base five. We use this encoding for $X_i$.
+
+To check one-dependence, delete one site and consider a fixed pair
+$(m,r)$. The remaining $m-1$ summands of the affected interval are
+jointly uniform on $G^{m-1}$ independently of the entire coloring
+and all the other summands outside this interval. Indeed every
+assignment to those positions has exactly one completion for each
+color. The complete intervals on opposite sides have independent
+colors by one-dependence on the block index. Their extra randomness
+is independent as well. Hence the two sides are independent for
+this pair. Independence across pairs and a cylinder argument give
+one-dependence of $X$.
+
+Finally, from a block of $m$ observations read coordinate $(m,h)$
+at offset $h$, for $0\le h<m$, and add these values in $G$.
+All summands then come from one interval of one residue class.
+The next block gives the next color in that same class. This proves
+\eqref{eq:blocks} simultaneously for the countably many choices
+of starting point and length.
+
+\section{What a Markov chain would have to do}
+\begin{lemma}\label{lem:cut}
+Suppose a stationary Markov chain $Y$ represents a process with
+\eqref{eq:blocks}. For each $m$ its state space admits a measurable
+partition into at most $16$ sets such that
+\[
+               \PP(Y_0\in D,\ Y_m\in D)=0
+\]
+for every cell $D$.
+\end{lemma}
+
+\begin{proof}
+Work with $X_i=f(Y_i)$. At the boundary $t$ let $L_t$ be the color
+of the block of length $m$ ending at $t$ and $R_t$ the color of the
+next block. Given $Y_t$ these colors are independent by the Markov
+property. For a state $y$ let $S(y)$ be the set of colors having
+positive conditional probability for $L_t$ given $Y_t=y$.
+Use the same conditional probabilities at each time by stationarity.
+Since $L_t\ne R_t$ almost surely, conditional independence gives
+$R_t\notin S(Y_t)$ almost surely. But $R_t=L_{t+m}\in S(Y_{t+m})$
+almost surely. The level sets of $S$ therefore give the partition.
+\end{proof}
+
+For Harris chains the contradiction can already be seen from the
+small set used by Berbee and Bradley \cite[Section~4]{BB}.
+For some $m$ the joint law at lag $m$ dominates a positive multiple
+of the product of the marginal law restricted to a set of positive
+measure with itself. A cell of the partition must meet that set in
+positive measure. We give the argument that yields \eqref{eq:sing}
+for arbitrary stationary chains as well.
+
+\begin{lemma}\label{lem:rectangle}
+Let $Y$ be a stationary Markov chain with marginal $\pi$. If
+$\Law(Y_0,Y_k)$ is not singular with respect to $\pi\otimes\pi$ for
+some $k\ge1$, then for some $m\ge1$, $b>0$ and measurable $C$
+of positive $\pi$-measure,
+\[
+  \Law(Y_0,Y_m)\ \ge\
+         b\,(\pi|_C)\otimes(\pi|_C).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the transition operator on the real Hilbert space
+$L^2(\pi)$. Take a nonzero measurable $0\le h\le1$ such that
+$h(x,y)\pi(\dd x)\pi(\dd y)\le\Law(Y_0,Y_k)$, by truncating the
+density of the absolutely continuous part. The integral operator
+$H$ with kernel $h$ is Hilbert--Schmidt and $0\le H\le P^k$
+in the order on positive kernels.
+
+Write $\Pi$ for the orthogonal projection onto the fixed space of
+$P$. For each fixed function $f$ in that space,
+$\E|f(Y_1)-f(Y_0)|^2=0$, by stationarity and $Pf=f$.
+Hence $f(x)=f(y)$ almost everywhere for the measure with density
+$h$. For two fixed functions $f,g$, this gives
+$\langle f,Hg\rangle=\langle g,Hf\rangle$.
+Thus $\Pi H\Pi$ is self-adjoint, and it is nonzero by testing on
+the constant one.
+
+The averages $A_N=N^{-1}\sum_{j=0}^{N-1}P^j$ and their adjoints
+converge strongly to $\Pi$ by the mean ergodic theorem for
+contractions. The fixed spaces of $P$ and $P^*$ agree, by equality
+in Cauchy--Schwarz. Finite-rank approximation of $H$ now gives
+$A_N H A_N\to\Pi H\Pi$ in Hilbert--Schmidt norm. Consequently
+\[
+ \lim_{N\to\infty}\langle H^*, A_N H A_N\rangle_{\HS}
+  =\langle \Pi H^*\Pi,\Pi H\Pi\rangle_{\HS}
+  =\|\Pi H\Pi\|_{\HS}^2>0 .
+\]
+For some $i,j\ge0$ the nonnegative kernel $g$ of $P^i H P^j$
+therefore satisfies
+\[
+                   \iint h(x,y)g(y,x)\,\pi(\dd x)\pi(\dd y)>0 .
+\]
+The operator has such a kernel by Hilbert--Schmidt composition
+with bounded operators and positivity on nonnegative functions.
+
+The product $H P^i H P^j$ is dominated by $P^{2k+i+j}$ and has
+kernel $K(x,z)=\langle h(x,\cdot),g(\cdot,z)\rangle$.
+Use this particular version, defined wherever the two sections
+belong to $L^2(\pi)$. The preceding integral gives
+$\int K(x,x)\pi(\dd x)>0$.
+By separability the set of pairs of vectors with strictly positive
+inner product is a countable union of open rectangles on each of
+which the inner product has a positive lower bound. For one such
+rectangle, the measurable map $x\mapsto(h(x,\cdot),g(\cdot,x))$
+lands in it on a set $C$ of positive measure. Then $K(x,z)$ has
+the same lower bound throughout $C\times C$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemmas~\ref{lem:cut} and \ref{lem:rectangle} to the process
+constructed in Section~2. The cell meeting $C$ in positive measure
+would have positive probability of a return at lag $m$, a contradiction.
+This proves \eqref{eq:sing}.
+
+For a stationary Harris recurrent chain, for $\pi$-almost every
+starting state $x$ every set of positive $\pi$-measure has positive
+probability of being hit at a positive time
+\cite[Section~3.2]{B05}. Hence $\pi$ is absolutely continuous with
+respect to $\sum_{n\ge1}2^{-n}P^n(x,\cdot)$ for almost every $x$.
+Integrating sections shows that $\pi\otimes\pi$ is absolutely
+continuous with respect to $\sum_{n\ge1}2^{-n}\Law(Y_0,Y_n)$,
+contradicting \eqref{eq:sing}.
+
+For observations using a fixed window of length $r+1$, translate
+time and use the Markov chain $W_i=Y_{i-r:i}$.
+If $\Law(Y_0,Y_k)$ has a nonzero absolutely continuous part,
+so does $\Law(W_0,W_{k+r})$ relative to the product of the
+window marginals. Indeed, extend the two endpoints $Y_0,Y_k$
+independently by the conditional past and future windows.
+The Markov property sends the endpoint joint law to the window
+joint law under this kernel. It sends the product of endpoint
+marginals to the product of window marginals. A nonzero dominated
+absolutely continuous part stays nonzero and absolutely continuous
+under the same kernel. Applying \eqref{eq:sing} to $W$ completes
+the proof.
+\end{proof}
+
+\section{The role of the alphabet}
+The observation above has a nonatomic law. In particular, for
+$m\ge2$ the coordinates $(m,0)$ at one site are independent uniform
+colors as $m$ varies. The proof uses countably many coordinates at
+each time. Whether a finite alphabet suffices for this obstruction
+is a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+H.~C.~P. Berbee and R.~C. Bradley (1984).
+\href{https://doi.org/10.1016/0304-4149(84)90159-5}{A limitation of Markov
+representation for stationary processes}.
+\emph{Stochastic Process. Appl.} \textbf{18}, 33--45.
+\bibitem{B93}
+R.~C. Bradley (1993).
+\href{https://doi.org/10.1016/0304-4149(93)90102-A}{An addendum to
+\textquotedblleft A limitation of Markov representation for stationary processes\textquotedblright}.
+\emph{Stochastic Process. Appl.} \textbf{47}, 159--166.
+\bibitem{B05}
+R.~C. Bradley (2005).
+\href{https://doi.org/10.1214/154957805100000104}{Basic properties of
+strong mixing conditions. A survey and some open questions}.
+\emph{Probab. Surv.} \textbf{2}, 107--144.
+\bibitem{HL}
+A.~E. Holroyd and T.~M. Liggett (2016).
+\href{https://doi.org/10.1017/fmp.2016.7}{Finitely dependent coloring}.
+\emph{Forum Math. Pi} \textbf{4}, e9, 43 pp.
+\end{thebibliography}
+\end{document}
